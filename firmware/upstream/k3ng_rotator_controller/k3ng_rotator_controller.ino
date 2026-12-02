@@ -1115,6 +1115,7 @@
 
 
 void update_moon_position();
+char *clock_status_string();
 char *timezone_modified_clock_string();
 char *zulu_clock_string();
 char *coordinates_to_maidenhead(float latitude_degrees, float longitude_degrees);
@@ -15214,11 +15215,42 @@ byte process_backslash_command(byte input_buffer[], int input_buffer_index, byte
         #if defined(FEATURE_MOON_TRACKING)
         case 'M':
           update_moon_position();
+          #if defined(FEATURE_AZ_POSITION_ROTARY_ENCODER_USE_PJRC_LIBRARY) && defined(FEATURE_EL_POSITION_ROTARY_ENCODER_USE_PJRC_LIBRARY)
+          if (input_buffer_index != 3) {
+            strcpy(return_string, "?>");
+            break;
+          }
+          if (!(moon_azimuth >= 0 && moon_azimuth <= 360 && moon_elevation >= 0 && moon_elevation <= 90)) {
+            strcpy_P(return_string, (const char*) F("Moon outside alignment range."));
+            break;
+          }
+          {
+            // Preserve the nearest reachable turn in the azimuth overlap.
+            const float start = configuration.azimuth_starting_point;
+            const float end = start + configuration.azimuth_rotation_capability;
+            float heading = moon_azimuth + 360.0f * ceil((start - moon_azimuth) / 360.0f);
+            if (heading > end) {
+              strcpy_P(return_string, (const char*) F("Moon outside azimuth range."));
+              break;
+            }
+            while (heading + 360.0f <= end && raw_azimuth > heading + 180.0f) {
+              heading += 360.0f;
+            }
+            encoder_pjrc_previous_az_position = encoder_pjrc_az.read();
+            encoder_pjrc_previous_el_position = encoder_pjrc_el.read();
+            configuration.last_azimuth = raw_azimuth = heading;
+            convert_raw_azimuth_to_real_azimuth();
+            configuration.last_elevation = elevation = moon_elevation;
+            configuration_dirty = 1;
+            strcpy(return_string, az_el_calibrated_string());
+          }
+          #else
           if (calibrate_az_el(moon_azimuth, moon_elevation)) {
             strcpy(return_string, az_el_calibrated_string());
           } else {
             strcpy_P(return_string, (const char*) F("Error."));
           }
+          #endif
           break;
         #endif // FEATURE_MOON_TRACKING
         case '0':

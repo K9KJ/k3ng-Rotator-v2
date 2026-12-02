@@ -14,6 +14,8 @@ The board-specific changes include:
 - GS-232B serial control at 9600 baud, manual clock support, and Sun and Moon tracking.
 - A four-line LCD layout with motion status on line 1, live azimuth on line 2, live elevation on line 3, and the clock plus Moon azimuth and signed elevation on line 4. Moon coordinates use the controller's time and station location.
 
+To align the encoder readings to the Moon, verify the controller's UTC time and station location. With tracking off, aim the antenna at the Moon and stop both axes. In the 9600-baud terminal, enter `\M` to check the calculated Moon position, then `\XM` to assign that position to both encoders. The controller reports the calibrated headings and schedules them for EEPROM storage. It declines alignment if the Moon is below the horizon or outside azimuth travel. Enter `\M1` when ready to start Moon tracking.
+
 Build from the repository root with PlatformIO:
 
 ```sh
