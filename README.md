@@ -1,6 +1,6 @@
 # K3NG Rotator V2
 
-This repository contains the controller PCB design and ATmega2560 firmware used with the azimuth/elevation rotator from **W2HRO and his company, Sub-lunar Systems**. The physical rotator is unmodified. The PCB design is the [brokebit K3NG Rotator V2](https://github.com/brokebit/k3ng-Rotator-v2), and the firmware is a K9KJ fork of the [K3NG Rotator Controller](https://github.com/k3ng/k3ng_rotator_controller) firmware.
+This repository contains the controller PCB design and ATmega2560 firmware used with the azimuth/elevation rotator from **W2HRO and his company, Sub-lunar Systems**. The physical rotator is modified with 40:1 gearboxes on both axes in place of the original 60:1 units. The PCB design is the [brokebit K3NG Rotator V2](https://github.com/brokebit/k3ng-Rotator-v2), and the firmware is a K9KJ fork of the [K3NG Rotator Controller](https://github.com/k3ng/k3ng_rotator_controller) firmware.
 
 ## Firmware
 
@@ -9,7 +9,7 @@ The complete upstream source and bundled libraries were imported as a Git subtre
 The board-specific changes include:
 
 - Arduino Mega 2560 pin assignments for the motor drivers, manual controls, and parallel 20×4 LCD.
-- PJRC quadrature decoding for both Taiss E38S6-600-24G encoders, which are driven after the 60:1 reducers. The configured starting scale is 0.15° per count, assuming 1:1 coupling to the output shafts.
+- PJRC quadrature decoding for both Taiss E38S6-600-24G encoders, which are driven after the 40:1 reducers. The configured starting scale is 0.15° per count, assuming 1:1 coupling to the output shafts. This scale does not depend on the gearbox ratio.
 - Corrections to the motor and encoder direction mappings for this setup. The elevation decoder also stores the last count after applying each change so it cannot repeatedly apply the same delta.
 - GS-232B serial control at 9600 baud, manual clock support, and Sun and Moon tracking.
 - A four-line LCD layout with motion status on line 1, live azimuth on line 2, live elevation on line 3, and the clock plus Moon azimuth and signed elevation on line 4. Moon coordinates use the controller's time and station location.
