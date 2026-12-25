@@ -160,6 +160,7 @@ You can tweak these, but read the online documentation!
 
 #define DISPLAY_DECIMAL_PLACES 0
 
+// Encoders are on the output side of the 40:1 gearboxes, so the gear ratio must not be factored in here: 360 / (600 * 4) = 0.15
 #define AZ_POSITION_ROTARY_ENCODER_DEG_PER_PULSE 0.15 // Provisional 1:1 coupling, 600 P/R, 4x decoding
 #define EL_POSITION_ROTARY_ENCODER_DEG_PER_PULSE 0.15 // Provisional 1:1 coupling, 600 P/R, 4x decoding
 

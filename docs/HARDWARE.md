@@ -1,6 +1,6 @@
 # K9KJ Rotator V2 hardware baseline
 
-This station uses the unmodified W2HRO / Sub-lunar Systems rotator and the brokebit K3NG Rotator V2 controller PCB with an Arduino Mega 2560. The last firmware confirmed on this controller was [da77630](https://github.com/K9KJ/k3ng-Rotator-v2/commit/da77630e2a7662d96d0f577b4e4f02869687f63a). The operator confirmed the 20×4 LCD showed the clock and Moon coordinates together on line 4.
+This station uses the W2HRO / Sub-lunar Systems rotator, modified with 40:1 gearboxes in place of the original 60:1 units, and the brokebit K3NG Rotator V2 controller PCB with an Arduino Mega 2560. The last firmware confirmed on this controller was [da77630](https://github.com/K9KJ/k3ng-Rotator-v2/commit/da77630e2a7662d96d0f577b4e4f02869687f63a). The operator confirmed the 20×4 LCD showed the clock and Moon coordinates together on line 4.
 
 ## Wiring and configuration
 
@@ -14,7 +14,7 @@ This station uses the unmodified W2HRO / Sub-lunar Systems rotator and the broke
 | 20×4 parallel LCD | RS / Enable / data D4–D7 | D41 / D39 / D43, D45, D47, D49 |
 | Serial control | GS-232B over USB | 9600 baud |
 
-Both Taiss E38S6-600-24G encoders are driven after the 60:1 reducers. At 600 pulses per encoder revolution and 4× decoding, the configured 0.15° per count assumes one encoder turn per output-shaft turn. Confirm scale and direction on each axis against a known physical displacement.
+Both Taiss E38S6-600-24G encoders are driven after the 40:1 reducers. At 600 pulses per encoder revolution and 4× decoding, the configured 0.15° per count assumes one encoder turn per output-shaft turn. The gearbox ratio does not enter this calculation, so the scale is the same as with the original 60:1 units. At the same motor speed the output turns 1.5 times as fast, so recheck stopping overshoot on both axes. Confirm scale and direction on each axis against a known physical displacement.
 
 The firmware initializes azimuth travel to 450° starting at 0°. Mechanical travel and end stops still need verification. Elevation feedback is clamped at 0–180°. The bench-tested build has manual elevation motor limits disabled, so a 0° display reading can coexist with a running motor.
 
