@@ -11,6 +11,7 @@
 // #define HARDWARE_WB6KCN         // customize rotator_features_wb6kcn.h, rotators_pins_wb6kcn.h, rotator_settings_wb6kcn.h
 // #define HARDWARE_WB6KCN_K3NG         // K3NG test jig - do not use
 // #define HARDWARE_TEST         // K3NG test jig - do not use
+// HARDWARE_CLEARPATH is set by the "clearpath" environment in platformio.ini; customize rotator_features_clearpath.h, rotator_pins_clearpath.h, rotator_settings_clearpath.h
 
 
 /* Serial port class definitions for various devices
@@ -41,7 +42,7 @@
 
 // do not modify anything below this line
 
-#if defined(HARDWARE_M0UPU) || defined(HARDWARE_EA4TX_ARS_USB) || defined(HARDWARE_WB6KCN) || defined(HARDWARE_TEST) || defined(HARDWARE_WB6KCN_K3NG)
+#if defined(HARDWARE_M0UPU) || defined(HARDWARE_EA4TX_ARS_USB) || defined(HARDWARE_WB6KCN) || defined(HARDWARE_TEST) || defined(HARDWARE_WB6KCN_K3NG) || defined(HARDWARE_CLEARPATH)
   #define HARDWARE_CUSTOM
 #endif
 

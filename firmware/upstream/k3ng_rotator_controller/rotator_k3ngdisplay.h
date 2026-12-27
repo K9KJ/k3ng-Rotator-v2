@@ -46,6 +46,9 @@
 #ifdef HARDWARE_TEST
   #include "rotator_features_test.h"
 #endif    
+#ifdef HARDWARE_CLEARPATH
+  #include "rotator_features_clearpath.h"
+#endif
 #if !defined(HARDWARE_CUSTOM)
   #include "rotator_features.h" 
 #endif   
@@ -60,6 +63,9 @@
 #endif
 #ifdef HARDWARE_TEST
   #include "rotator_pins_test.h"
+#endif
+#ifdef HARDWARE_CLEARPATH
+  #include "rotator_pins_clearpath.h"
 #endif
 #if !defined(HARDWARE_CUSTOM)
   #include "rotator_pins.h"

@@ -23,6 +23,9 @@
 #ifdef HARDWARE_TEST
   #include "rotator_features_test.h"
 #endif    
+#ifdef HARDWARE_CLEARPATH
+  #include "rotator_features_clearpath.h"
+#endif
 #if !defined(HARDWARE_CUSTOM)
   #include "rotator_features.h" 
 #endif 
